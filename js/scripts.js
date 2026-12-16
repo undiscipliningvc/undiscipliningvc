@@ -177,10 +177,20 @@ function RandomiseHref(){
 
 // Highlights users current section in navigation
 // Adapted from https://stackoverflow.com/a/21718316
-checkUrl();
+// The nav is loaded by AJAX and may not be in the page yet. If so, retry each time an AJAX load completes.
+if (!checkUrl()) {
+  $(document).ajaxComplete(function retryCheckUrl() {
+    if (checkUrl()) {
+      $(document).off("ajaxComplete", retryCheckUrl);
+    }
+  });
+}
 						
 function checkUrl () {
-  if(location.pathname == "/" && 
+  if (!document.getElementById("home")) {
+    return false;
+  }
+  if(location.pathname == "/" &&
     location.hash.length <= 1 && 
     location.search.length <= 1) {
       document.getElementById("home").setAttribute("class","current");
@@ -203,6 +213,7 @@ function checkUrl () {
   if (window.location.href.indexOf("html/about") > -1) {	
     document.getElementById("about").setAttribute("class","current");
   };
+  return true;
 };
 
 // Same-page anchor links: offset jumps by the height of the fixed nav
