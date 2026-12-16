@@ -73,7 +73,7 @@ nav#nav1, nav#fallback-nav = 20
 #regular-button, 
 nav#nav1 li button = 21
 #fallback-button, 
-nav#fallback-nav li button = 22
+nav#fallback-nav li a#fallback-button = 22
 #topButton = 99
 #nav0 = 100
 nav#nav2 #overlay-menu = 200
@@ -542,7 +542,7 @@ nav#fallback-nav li a:focus span{
 }
 /* hamburger menu container */
 nav#nav1 li button,
-nav#fallback-nav li button{
+nav#fallback-nav li a#fallback-button{
 	background: none;
 	border: none;
 	-webkit-border-radius: 5px;
@@ -560,13 +560,14 @@ nav#nav1 li button{
 	margin-right: .5rem;
 	z-index: 21;
 }
-nav#fallback-nav li button{
+nav#fallback-nav li a#fallback-button{
 	margin-right: -.5rem;
+	line-height: normal;
 	z-index: 22;
 }
 @media only screen and (min-width: 480px){
 	nav#nav1 li button,
-	nav#fallback-nav li button{
+	nav#fallback-nav li a#fallback-button{
 		padding: 6px 8px;
 	}
 }
@@ -574,38 +575,38 @@ nav#fallback-nav li button{
 	nav#nav1 li button{
 		margin-right: 2rem;
 	}
-	nav#fallback-nav li button{
+	nav#fallback-nav li a#fallback-button{
 		margin-right: 1rem;
 	}
 }
 nav#nav1 li button:hover,
 nav#nav1 li button:focus-within,
-nav#fallback-nav li button:hover,
-nav#fallback-nav li button:focus-within{
+nav#fallback-nav li a#fallback-button:hover,
+nav#fallback-nav li a#fallback-button:focus-within{
 	background-color: #143D5D;
 	transition: 0.2s;
 }
 /* hamburger menu icon; actual icon provided by FontAwesome */
 nav#nav1 li button i,
-nav#fallback-nav li button i{
+nav#fallback-nav li a#fallback-button i{
 	font-size: 1.25rem;
 	color: #212119;
 }
 @media only screen and (min-width: 480px){
 	nav#nav1 li button i,
-	nav#fallback-nav li button i{
+	nav#fallback-nav li a#fallback-button i{
 		font-size: 1.5rem;
 	}
 }
 @media only screen and (min-width: 624px) {
-  nav#nav1 li button i, nav#fallback-nav li button i {
+  nav#nav1 li button i, nav#fallback-nav li a#fallback-button i {
     font-size: 1.6rem;
   }
 }
 nav#nav1 li button:hover i,
 nav#nav1 li button:focus i,
-nav#fallback-nav li button:hover i,
-nav#fallback-nav li button:focus i{
+nav#fallback-nav li a#fallback-button:hover i,
+nav#fallback-nav li a#fallback-button:focus i{
 	color: #fff;
 }
 /* hide hamurger menu on nav (not fallback-nav, which remains onscreen) above 1200px */
