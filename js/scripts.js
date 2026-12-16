@@ -175,35 +175,6 @@ function RandomiseHref(){
 };
 
 
-// Increases site security
-// Adapted from https://social.technet.microsoft.com/Forums/en-US/809eaecb-fc3b-40e2-ae0b-f2d79feb58b0/need-easy-way-to-force-all-links-to-open-in-new-tab
-// Original coding improved by ChatGPT (https://chat.openai.com/chat) by implementing more security measures, such as using HTTPS, enabling Content Security Policy (CSP), and using secure cookies.
-function AddRelNoopener() {
-  var links = document.querySelectorAll("a");
-  for (var i = 0; i < links.length; i++) {
-    // Set rel="noopener" to prevent the target page from accessing the window.opener object, which can be a security risk.
-    links[i].setAttribute("rel", "noopener");
-
-    // Set href to use HTTPS if it's not already.
-    var url = new URL(links[i].href);
-    if (url.protocol !== "https:") {
-      url.protocol = "https:";
-      links[i].href = url.toString();
-    }
-  }
-
-  // Enable Content Security Policy (CSP) to restrict which resources can be loaded on the page.
-  var csp = "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self';";
-  document.head.appendChild(document.createElement('meta')).setAttribute('http-equiv', 'Content-Security-Policy');
-  document.head.querySelector('[http-equiv="Content-Security-Policy"]').setAttribute('content', csp);
-
-  // Use secure cookies to prevent session hijacking.
-  var secureCookieOptions = { secure: true, sameSite: 'strict' };
-  document.cookie = "cookieName=cookieValue; " + Object.entries(secureCookieOptions).map(([k, v]) => `${k}=${v}`).join('; ');
-}
-
-
-
 // Highlights users current section in navigation
 // Adapted from https://stackoverflow.com/a/21718316
 checkUrl();
