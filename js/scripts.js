@@ -51,6 +51,11 @@ function scrollFunction() {
 var topScrolling = false;
 var topFrame = null;
 function topFunction() {
+  // Visitors who asked their device to reduce motion get an instant jump instead of the glide
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    window.scrollTo(0, 0);
+    return;
+  }
   if (topScrolling) return;
   topScrolling = true;
   topStep();
