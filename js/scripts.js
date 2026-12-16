@@ -102,6 +102,10 @@ function openSlideMenu () {
       document.getElementById(element).style.transition = "visibility 0s linear 300ms, opacity 300ms";
     };
   }
+  // Move keyboard focus into the menu, because the page behind it is now hidden
+  if (document.getElementById("overlay-first") !== null) {
+    document.getElementById("overlay-first").focus();
+  }
 };
 
 function closeSlideMenu () {
@@ -116,6 +120,10 @@ function closeSlideMenu () {
       document.getElementById(element).style.opacity = "1";
       document.getElementById(element).style.transition = "visibility 0s linear 0s, opacity 1000ms";
     };
+  }
+  // Return keyboard focus to the button that opened the menu
+  if (document.getElementById("regular-button") !== null) {
+    document.getElementById("regular-button").focus();
   }
 };
 
