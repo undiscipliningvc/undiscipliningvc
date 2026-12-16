@@ -8,11 +8,6 @@
        <priority>1.0000</priority>
   </url>
   <url>
-       <loc>https://undiscipliningvc.org/index.html</loc>
-       <lastmod>2026-10-15T16:03:14+00:00</lastmod>
-       <priority>0.8000</priority>
-  </url>
-  <url>
        <loc>https://undiscipliningvc.org/sitemap.html</loc>
        <lastmod>2026-10-15T16:03:14+00:00</lastmod>
        <priority>0.8000</priority>
@@ -473,17 +468,7 @@
        <priority>0.6400</priority>
   </url>
   <url>
-       <loc>https://undiscipliningvc.org/pdf/terminology/capitalizing_Black.docx</loc>
-       <lastmod>2026-10-15T16:03:37+00:00</lastmod>
-       <priority>0.6400</priority>
-  </url>
-  <url>
        <loc>https://undiscipliningvc.org/pdf/guidelines/uvc_house_style.pdf</loc>
-       <lastmod>2026-10-15T16:03:14+00:00</lastmod>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://undiscipliningvc.org/pdf/guidelines/uvc_house_style.docx</loc>
        <lastmod>2026-10-15T16:03:14+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
@@ -498,17 +483,7 @@
        <priority>0.5120</priority>
   </url>
   <url>
-       <loc>https://undiscipliningvc.org/pdf/zoomcasts/2023-02-10-Gao-et-al-transcript.docx</loc>
-       <lastmod>2026-10-15T16:03:14+00:00</lastmod>
-       <priority>0.5120</priority>
-  </url>
-  <url>
        <loc>https://undiscipliningvc.org/pdf/zoomcasts/2022-02-24-Chaozon-Bauer-transcript.pdf</loc>
-       <lastmod>2026-10-15T16:03:14+00:00</lastmod>
-       <priority>0.5120</priority>
-  </url>
-  <url>
-       <loc>https://undiscipliningvc.org/pdf/zoomcasts/2022-02-24-Chaozon-Bauer-transcript.docx</loc>
        <lastmod>2026-10-15T16:03:14+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
@@ -518,17 +493,7 @@
        <priority>0.5120</priority>
   </url>
   <url>
-       <loc>https://undiscipliningvc.org/pdf/zoomcasts/2021-09-29-Kim-Cobblah-transcript.docx</loc>
-       <lastmod>2026-10-15T16:03:14+00:00</lastmod>
-       <priority>0.5120</priority>
-  </url>
-  <url>
        <loc>https://undiscipliningvc.org/pdf/zoomcasts/2021-08-10-Servitje-transcript.pdf</loc>
-       <lastmod>2026-10-15T16:03:37+00:00</lastmod>
-       <priority>0.5120</priority>
-  </url>
-  <url>
-       <loc>https://undiscipliningvc.org/pdf/zoomcasts/2021-08-10-Servitje-transcript.docx</loc>
        <lastmod>2026-10-15T16:03:37+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
@@ -538,17 +503,7 @@
        <priority>0.5120</priority>
   </url>
   <url>
-       <loc>https://undiscipliningvc.org/pdf/zoomcasts/2021-05-12-Braham-et-al-transcript.docx</loc>
-       <lastmod>2026-10-15T16:03:37+00:00</lastmod>
-       <priority>0.5120</priority>
-  </url>
-  <url>
        <loc>https://undiscipliningvc.org/pdf/zoomcasts/2021-05-Kaufman-statement.pdf</loc>
-       <lastmod>2026-10-15T16:03:14+00:00</lastmod>
-       <priority>0.5120</priority>
-  </url>
-  <url>
-       <loc>https://undiscipliningvc.org/pdf/zoomcasts/2021-05-Kaufman-statement.docx</loc>
        <lastmod>2026-10-15T16:03:14+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
@@ -558,17 +513,7 @@
        <priority>0.5120</priority>
   </url>
   <url>
-       <loc>https://undiscipliningvc.org/pdf/zoomcasts/2021-04-02-Walters-transcript.docx</loc>
-       <lastmod>2026-10-15T16:03:37+00:00</lastmod>
-       <priority>0.5120</priority>
-  </url>
-  <url>
        <loc>https://undiscipliningvc.org/pdf/zoomcasts/2021-02-25-Brice-et-al-transcript.pdf</loc>
-       <lastmod>2026-10-15T16:03:14+00:00</lastmod>
-       <priority>0.5120</priority>
-  </url>
-  <url>
-       <loc>https://undiscipliningvc.org/pdf/zoomcasts/2021-02-25-Brice-et-al-transcript.docx</loc>
        <lastmod>2026-10-15T16:03:14+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
@@ -578,17 +523,7 @@
        <priority>0.5120</priority>
   </url>
   <url>
-       <loc>https://undiscipliningvc.org/pdf/zoomcasts/2021-03-17-Aslami-transcript.docx</loc>
-       <lastmod>2026-10-15T16:03:37+00:00</lastmod>
-       <priority>0.5120</priority>
-  </url>
-  <url>
        <loc>https://undiscipliningvc.org/pdf/zoomcasts/2021-01-29-Lootens-transcript.pdf</loc>
-       <lastmod>2026-10-15T16:03:14+00:00</lastmod>
-       <priority>0.5120</priority>
-  </url>
-  <url>
-       <loc>https://undiscipliningvc.org/pdf/zoomcasts/2021-01-29-Lootens-transcript.docx</loc>
        <lastmod>2026-10-15T16:03:14+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
@@ -598,27 +533,12 @@
        <priority>0.5120</priority>
   </url>
   <url>
-       <loc>https://undiscipliningvc.org/pdf/zoomcasts/2021-02-04-Rudy-transcript.docx</loc>
-       <lastmod>2026-10-15T16:03:37+00:00</lastmod>
-       <priority>0.5120</priority>
-  </url>
-  <url>
        <loc>https://undiscipliningvc.org/pdf/syllabi/fong_womens_literature.pdf</loc>
        <lastmod>2026-10-15T16:03:37+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
-       <loc>https://undiscipliningvc.org/pdf/syllabi/fong_womens_literature.docx</loc>
-       <lastmod>2026-10-15T16:03:14+00:00</lastmod>
-       <priority>0.5120</priority>
-  </url>
-  <url>
        <loc>https://undiscipliningvc.org/pdf/syllabi/lee_women_nineteenth.pdf</loc>
-       <lastmod>2026-10-15T16:03:36+00:00</lastmod>
-       <priority>0.5120</priority>
-  </url>
-  <url>
-       <loc>https://undiscipliningvc.org/pdf/syllabi/lee_women_nineteenth.docx</loc>
        <lastmod>2026-10-15T16:03:36+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
@@ -628,27 +548,12 @@
        <priority>0.5120</priority>
   </url>
   <url>
-       <loc>https://undiscipliningvc.org/pdf/syllabi/werner_religion_empire.docx</loc>
-       <lastmod>2026-10-15T16:03:36+00:00</lastmod>
-       <priority>0.5120</priority>
-  </url>
-  <url>
        <loc>https://undiscipliningvc.org/pdf/syllabi/rangarajan_religion_transimperial.pdf</loc>
        <lastmod>2026-10-15T16:03:36+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
-       <loc>https://undiscipliningvc.org/pdf/syllabi/rangarajan_religion_transimperial.docx</loc>
-       <lastmod>2026-10-15T16:03:14+00:00</lastmod>
-       <priority>0.5120</priority>
-  </url>
-  <url>
        <loc>https://undiscipliningvc.org/pdf/syllabi/lecourt_empire_religion.pdf</loc>
-       <lastmod>2026-10-15T16:03:14+00:00</lastmod>
-       <priority>0.5120</priority>
-  </url>
-  <url>
-       <loc>https://undiscipliningvc.org/pdf/syllabi/lecourt_empire_religion.docx</loc>
        <lastmod>2026-10-15T16:03:14+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
@@ -658,17 +563,7 @@
        <priority>0.5120</priority>
   </url>
   <url>
-       <loc>https://undiscipliningvc.org/pdf/syllabi/cox_multiethnic_literature.docx</loc>
-       <lastmod>2026-10-15T16:03:14+00:00</lastmod>
-       <priority>0.5120</priority>
-  </url>
-  <url>
        <loc>https://undiscipliningvc.org/pdf/syllabi/das_representative_survey.pdf</loc>
-       <lastmod>2026-10-15T16:03:36+00:00</lastmod>
-       <priority>0.5120</priority>
-  </url>
-  <url>
-       <loc>https://undiscipliningvc.org/pdf/syllabi/das_representative_survey.docx</loc>
        <lastmod>2026-10-15T16:03:36+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
@@ -678,18 +573,8 @@
        <priority>0.5120</priority>
   </url>
   <url>
-       <loc>https://undiscipliningvc.org/pdf/syllabi/stainthorp_identity_and_belief.docx</loc>
-       <lastmod>2026-10-15T16:03:14+00:00</lastmod>
-       <priority>0.5120</priority>
-  </url>
-  <url>
        <loc>https://undiscipliningvc.org/pdf/syllabi/shaaban_muslim_other.pdf</loc>
        <lastmod>2026-10-15T16:03:14+00:00</lastmod>
-       <priority>0.5120</priority>
-  </url>
-  <url>
-       <loc>https://undiscipliningvc.org/pdf/syllabi/shaaban_muslim_other.docx</loc>
-       <lastmod>2026-10-15T16:03:36+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
@@ -698,18 +583,8 @@
        <priority>0.5120</priority>
   </url>
   <url>
-       <loc>https://undiscipliningvc.org/pdf/syllabi/johnson_jewish_british.docx</loc>
-       <lastmod>2026-10-15T16:03:37+00:00</lastmod>
-       <priority>0.5120</priority>
-  </url>
-  <url>
        <loc>https://undiscipliningvc.org/pdf/syllabi/chowdhury_hinduism_imperial.pdf</loc>
        <lastmod>2026-10-15T16:03:14+00:00</lastmod>
-       <priority>0.5120</priority>
-  </url>
-  <url>
-       <loc>https://undiscipliningvc.org/pdf/syllabi/chowdhury_hinduism_imperial.docx</loc>
-       <lastmod>2026-10-15T16:03:36+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
@@ -718,17 +593,7 @@
        <priority>0.5120</priority>
   </url>
   <url>
-       <loc>https://undiscipliningvc.org/pdf/syllabi/majee_uvc_india_jude.docx</loc>
-       <lastmod>2026-10-15T16:03:36+00:00</lastmod>
-       <priority>0.5120</priority>
-  </url>
-  <url>
        <loc>https://undiscipliningvc.org/pdf/syllabi/chappell_capital-l_literature.pdf</loc>
-       <lastmod>2026-10-15T16:03:14+00:00</lastmod>
-       <priority>0.5120</priority>
-  </url>
-  <url>
-       <loc>https://undiscipliningvc.org/pdf/syllabi/chappell_capital-l_literature.docx</loc>
        <lastmod>2026-10-15T16:03:14+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
@@ -738,17 +603,7 @@
        <priority>0.5120</priority>
   </url>
   <url>
-       <loc>https://undiscipliningvc.org/pdf/syllabi/romanow_canon_fodder.docx</loc>
-       <lastmod>2026-10-15T16:03:14+00:00</lastmod>
-       <priority>0.5120</priority>
-  </url>
-  <url>
        <loc>https://undiscipliningvc.org/pdf/syllabi/feuerstein_race_slavery_empire.pdf</loc>
-       <lastmod>2026-10-15T16:03:36+00:00</lastmod>
-       <priority>0.5120</priority>
-  </url>
-  <url>
-       <loc>https://undiscipliningvc.org/pdf/syllabi/feuerstein_race_slavery_empire.docx</loc>
        <lastmod>2026-10-15T16:03:36+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
@@ -758,18 +613,8 @@
        <priority>0.5120</priority>
   </url>
   <url>
-       <loc>https://undiscipliningvc.org/pdf/syllabi/dobbins_black_(im)mobilities.docx</loc>
-       <lastmod>2026-10-15T16:03:14+00:00</lastmod>
-       <priority>0.5120</priority>
-  </url>
-  <url>
        <loc>https://undiscipliningvc.org/pdf/syllabi/bindas_victorian_human.pdf</loc>
        <lastmod>2026-10-15T16:03:14+00:00</lastmod>
-       <priority>0.5120</priority>
-  </url>
-  <url>
-       <loc>https://undiscipliningvc.org/pdf/syllabi/bindas_victorian_human.docx</loc>
-       <lastmod>2026-10-15T16:03:37+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
@@ -778,18 +623,8 @@
        <priority>0.5120</priority>
   </url>
   <url>
-       <loc>https://undiscipliningvc.org/pdf/syllabi/cordes_selbin_victorian_women_world.docx</loc>
-       <lastmod>2026-10-15T16:03:14+00:00</lastmod>
-       <priority>0.5120</priority>
-  </url>
-  <url>
        <loc>https://undiscipliningvc.org/pdf/syllabi/huseby_women_write_empire.pdf</loc>
        <lastmod>2026-10-15T16:03:36+00:00</lastmod>
-       <priority>0.5120</priority>
-  </url>
-  <url>
-       <loc>https://undiscipliningvc.org/pdf/syllabi/huseby_women_write_empire.docx</loc>
-       <lastmod>2026-10-15T16:03:14+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
@@ -798,17 +633,7 @@
        <priority>0.5120</priority>
   </url>
   <url>
-       <loc>https://undiscipliningvc.org/pdf/syllabi/jacob_reintroducing_victorians.docx</loc>
-       <lastmod>2026-10-15T16:03:36+00:00</lastmod>
-       <priority>0.5120</priority>
-  </url>
-  <url>
        <loc>https://undiscipliningvc.org/pdf/syllabi/linley_unsettling_victorian.pdf</loc>
-       <lastmod>2026-10-15T16:03:14+00:00</lastmod>
-       <priority>0.5120</priority>
-  </url>
-  <url>
-       <loc>https://undiscipliningvc.org/pdf/syllabi/linley_unsettling_victorian.docx</loc>
        <lastmod>2026-10-15T16:03:14+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
@@ -818,17 +643,7 @@
        <priority>0.5120</priority>
   </url>
   <url>
-       <loc>https://undiscipliningvc.org/pdf/assignments/brennen_rhetorics_empire.docx</loc>
-       <lastmod>2026-10-15T16:03:14+00:00</lastmod>
-       <priority>0.5120</priority>
-  </url>
-  <url>
        <loc>https://undiscipliningvc.org/pdf/assignments/nadeau_narrating_victorian.pdf</loc>
-       <lastmod>2026-10-15T16:03:14+00:00</lastmod>
-       <priority>0.5120</priority>
-  </url>
-  <url>
-       <loc>https://undiscipliningvc.org/pdf/assignments/nadeau_narrating_victorian.docx</loc>
        <lastmod>2026-10-15T16:03:14+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
@@ -838,27 +653,12 @@
        <priority>0.5120</priority>
   </url>
   <url>
-       <loc>https://undiscipliningvc.org/pdf/assignments/soja_victorian_histories.docx</loc>
-       <lastmod>2026-10-15T16:03:37+00:00</lastmod>
-       <priority>0.5120</priority>
-  </url>
-  <url>
        <loc>https://undiscipliningvc.org/pdf/assignments/anderson_archives_of_empire.pdf</loc>
        <lastmod>2026-10-15T16:03:14+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
-       <loc>https://undiscipliningvc.org/pdf/assignments/anderson_archives_of_empire.docx</loc>
-       <lastmod>2026-10-15T16:03:37+00:00</lastmod>
-       <priority>0.5120</priority>
-  </url>
-  <url>
        <loc>https://undiscipliningvc.org/pdf/assignments/clarke_exploring_archives.pdf</loc>
-       <lastmod>2026-10-15T16:03:37+00:00</lastmod>
-       <priority>0.5120</priority>
-  </url>
-  <url>
-       <loc>https://undiscipliningvc.org/pdf/assignments/clarke_exploring_archives.docx</loc>
        <lastmod>2026-10-15T16:03:37+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
@@ -868,23 +668,28 @@
        <priority>0.5120</priority>
   </url>
   <url>
-       <loc>https://undiscipliningvc.org/pdf/assignments/shubert_(post-)colonial_biography.docx</loc>
-       <lastmod>2026-10-15T16:03:37+00:00</lastmod>
-       <priority>0.5120</priority>
-  </url>
-  <url>
        <loc>https://undiscipliningvc.org/pdf/assignments/das_british_literary.pdf</loc>
        <lastmod>2026-10-15T16:03:14+00:00</lastmod>
-       <priority>0.5120</priority>
-  </url>
-  <url>
-       <loc>https://undiscipliningvc.org/pdf/assignments/das_british_literary.docx</loc>
-       <lastmod>2026-10-15T16:03:37+00:00</lastmod>
        <priority>0.5120</priority>
   </url>
   <url>
        <loc>https://undiscipliningvc.org/html/syllabi/call_for_syllabi_and_syllabus_clusters.html</loc>
        <lastmod>2026-10-15T16:03:27+00:00</lastmod>
        <priority>0.5120</priority>
+  </url>
+  <url>
+       <loc>https://undiscipliningvc.org/html/about/call_for_assistant_editors.html</loc>
+       <lastmod>2026-12-16T00:00:00+00:00</lastmod>
+       <priority>0.6400</priority>
+  </url>
+  <url>
+       <loc>https://undiscipliningvc.org/html/lesson_plans/call_for_lesson_plan_participants.html</loc>
+       <lastmod>2026-12-16T00:00:00+00:00</lastmod>
+       <priority>0.6400</priority>
+  </url>
+  <url>
+       <loc>https://undiscipliningvc.org/html/lesson_plans/call_for_lesson_plan_decadence.html</loc>
+       <lastmod>2026-12-16T00:00:00+00:00</lastmod>
+       <priority>0.6400</priority>
   </url>
 </urlset>
