@@ -47,11 +47,20 @@ function scrollFunction() {
 }
 
 // When the user clicks on the button, smoothly scroll to the top of the document
+// The button fires both touchend and click on touch devices, so a flag keeps a second call from starting a second scroll loop
+var topScrolling = false;
 function topFunction() {
+  if (topScrolling) return;
+  topScrolling = true;
+  topStep();
+}
+function topStep() {
   var currentScroll = document.documentElement.scrollTop || document.body.scrollTop;
   if (currentScroll > 0) {
-    window.requestAnimationFrame(topFunction);
+    window.requestAnimationFrame(topStep);
     window.scrollTo(0, currentScroll - (currentScroll / 8));
+  } else {
+    topScrolling = false;
   }
 }
 
