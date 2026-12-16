@@ -120,47 +120,6 @@ function closeSlideMenu () {
 };
 
 
-// Trap Focus in Overlay
-// Adapted from https://www.taraprasad.com/trap-focus-inside-an-element/
-// Also see https://hiddedevries.nl/en/blog/2017-01-29-using-javascript-to-trap-focus-in-an-element
-// Original coding improved by ChatGPT (https://chat.openai.com/chat) by checking whether the element is focusable before setting focus on it.
-jQuery(document).ready(function () {
-  var $focusableElements = jQuery('#overlay-first, #overlay-last').find('a, button, input, select, textarea, [tabindex]:not([tabindex="-1"])');
-
-  jQuery('#overlay-last').on('keydown', function (e) {
-    var isTabPressed = (e.key === 'Tab' || e.keyCode === KEYCODE_TAB);
-    if (!isTabPressed) {
-      return;
-    }
-    if (e.shiftKey) {
-      return;
-    } else {
-      var $nextElement = $focusableElements.eq(0);
-      if ($nextElement.length) {
-        $nextElement.focus();
-      }
-      e.preventDefault();
-    }
-  });
-  
-  jQuery('#overlay-first').on('keydown', function (e) {
-    var isTabPressed = (e.key === 'Tab' || e.keyCode === KEYCODE_TAB);
-    if (!isTabPressed) {
-      return;
-    }
-    if (e.shiftKey) {
-      var $prevElement = $focusableElements.eq($focusableElements.length - 1);
-      if ($prevElement.length) {
-        $prevElement.focus();
-      }
-      e.preventDefault();
-    } else {
-      return;
-    }
-  });
-});
-
-
 // Link cache buster: Takes all site links, changes them from relative to absolute links (if relative in the first place; absolute links stay absolute), adds a random string to the end.
 // Note: Add random string bit currently disabled.
 RandomiseHref();
