@@ -49,6 +49,7 @@ function scrollFunction() {
 // When the user clicks on the button, smoothly scroll to the top of the document
 // The button fires both touchend and click on touch devices, so a flag keeps a second call from starting a second scroll loop
 var topScrolling = false;
+var topFrame = null;
 function topFunction() {
   if (topScrolling) return;
   topScrolling = true;
@@ -57,12 +58,33 @@ function topFunction() {
 function topStep() {
   var currentScroll = document.documentElement.scrollTop || document.body.scrollTop;
   if (currentScroll > 0) {
-    window.requestAnimationFrame(topStep);
-    window.scrollTo(0, currentScroll - (currentScroll / 8));
+    // step by at least 1px, because browsers that round scroll positions to whole pixels can stall on smaller eased steps
+    var nextScroll = currentScroll - Math.max(currentScroll / 8, 1);
+    // below 1px the eased steps taper off without reaching 0, so jump to the top and end the loop
+    if (nextScroll < 1) {
+      window.scrollTo(0, 0);
+      topScrolling = false;
+      topFrame = null;
+      return;
+    }
+    topFrame = window.requestAnimationFrame(topStep);
+    window.scrollTo(0, nextScroll);
   } else {
     topScrolling = false;
+    topFrame = null;
   }
 }
+// Stop the glide as soon as the user scrolls, so the loop never fights real input (programmatic scrollTo does not fire these events)
+function topCancel() {
+  if (topFrame !== null) {
+    window.cancelAnimationFrame(topFrame);
+    topFrame = null;
+  }
+  topScrolling = false;
+}
+['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function(evt) {
+  window.addEventListener(evt, topCancel, {passive: true});
+});
 
 
 // Overlay
