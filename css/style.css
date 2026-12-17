@@ -890,24 +890,24 @@ so that headings land below the sticky nav rather than underneath it */
 /* 1.4.1. External Links */
 
 /* external link and email icons; actual icons provided by ForkAwesome */
-a[aria-label="External Link"],
-a[aria-label="External Client"]{
+a[data-link="external"],
+a[data-link="email"]{
 	margin-right: .15rem;
 }
-a[aria-label="External Link"]:after{
+a[data-link="external"]:after{
 	content: "\f08e";
 }
-a[aria-label="External Client"]:after{
+a[data-link="email"]:after{
 	content: "\f003";
 }
-a[aria-label="External Link"]:after,
-a[aria-label="External Client"]:after{
+a[data-link="external"]:after,
+a[data-link="email"]:after{
 	font: normal normal normal 14px/1 ForkAwesome;
 	-moz-osx-font-smoothing: grayscale;
 	padding-left: .15rem;
 }
-footer a[aria-label="External Link"]:after,
-footer a[aria-label="External Client"]:after{
+footer a[data-link="external"]:after,
+footer a[data-link="email"]:after{
 	padding-left: .25rem;
 }
 
