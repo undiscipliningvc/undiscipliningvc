@@ -1182,3 +1182,11 @@ strong{
 		scroll-behavior: auto !important;
 	}
 }
+
+/* Windows High Contrast ("forced colors") mode overrides colors, so the color-based focus styles above do not show there. Restore a visible outline in that mode only. */
+@media (forced-colors: active){
+	*:focus{
+		outline: 2px solid Highlight;
+		outline-offset: 2px;
+	}
+}
