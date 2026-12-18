@@ -813,6 +813,10 @@ a.action-button:visited{
 a.action-button:focus{
 	outline: 1px dashed #222A2A;
 }
+a.action-button svg,
+a.action-button i{
+	margin-right: .25em;
+}
 /* links in the footer */
 footer a,
 footer a:visited{
