@@ -47,13 +47,49 @@ function scrollFunction() {
 }
 
 // When the user clicks on the button, smoothly scroll to the top of the document
+// The button fires both touchend and click on touch devices, so a flag keeps a second call from starting a second scroll loop
+var topScrolling = false;
+var topFrame = null;
 function topFunction() {
+  // Visitors who asked their device to reduce motion get an instant jump instead of the glide
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    window.scrollTo(0, 0);
+    return;
+  }
+  if (topScrolling) return;
+  topScrolling = true;
+  topStep();
+}
+function topStep() {
   var currentScroll = document.documentElement.scrollTop || document.body.scrollTop;
   if (currentScroll > 0) {
-    window.requestAnimationFrame(topFunction);
-    window.scrollTo(0, currentScroll - (currentScroll / 8));
+    // step by at least 1px, because browsers that round scroll positions to whole pixels can stall on smaller eased steps
+    var nextScroll = currentScroll - Math.max(currentScroll / 8, 1);
+    // below 1px the eased steps taper off without reaching 0, so jump to the top and end the loop
+    if (nextScroll < 1) {
+      window.scrollTo(0, 0);
+      topScrolling = false;
+      topFrame = null;
+      return;
+    }
+    topFrame = window.requestAnimationFrame(topStep);
+    window.scrollTo(0, nextScroll);
+  } else {
+    topScrolling = false;
+    topFrame = null;
   }
 }
+// Stop the glide as soon as the user scrolls, so the loop never fights real input (programmatic scrollTo does not fire these events)
+function topCancel() {
+  if (topFrame !== null) {
+    window.cancelAnimationFrame(topFrame);
+    topFrame = null;
+  }
+  topScrolling = false;
+}
+['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function(evt) {
+  window.addEventListener(evt, topCancel, {passive: true});
+});
 
 
 // Overlay
@@ -71,6 +107,13 @@ function openSlideMenu () {
       document.getElementById(element).style.transition = "visibility 0s linear 300ms, opacity 300ms";
     };
   }
+  if (document.getElementById("regular-button") !== null) {
+    document.getElementById("regular-button").setAttribute("aria-expanded", "true");
+  }
+  // Move keyboard focus into the menu, because the page behind it is now hidden
+  if (document.getElementById("overlay-first") !== null) {
+    document.getElementById("overlay-first").focus();
+  }
 };
 
 function closeSlideMenu () {
@@ -86,47 +129,21 @@ function closeSlideMenu () {
       document.getElementById(element).style.transition = "visibility 0s linear 0s, opacity 1000ms";
     };
   }
+  if (document.getElementById("regular-button") !== null) {
+    document.getElementById("regular-button").setAttribute("aria-expanded", "false");
+  }
+  // Return keyboard focus to the button that opened the menu
+  if (document.getElementById("regular-button") !== null) {
+    document.getElementById("regular-button").focus();
+  }
 };
 
-
-// Trap Focus in Overlay
-// Adapted from https://www.taraprasad.com/trap-focus-inside-an-element/
-// Also see https://hiddedevries.nl/en/blog/2017-01-29-using-javascript-to-trap-focus-in-an-element
-// Original coding improved by ChatGPT (https://chat.openai.com/chat) by checking whether the element is focusable before setting focus on it.
-jQuery(document).ready(function () {
-  var $focusableElements = jQuery('#overlay-first, #overlay-last').find('a, button, input, select, textarea, [tabindex]:not([tabindex="-1"])');
-
-  jQuery('#overlay-last').on('keydown', function (e) {
-    var isTabPressed = (e.key === 'Tab' || e.keyCode === KEYCODE_TAB);
-    if (!isTabPressed) {
-      return;
-    }
-    if (e.shiftKey) {
-      return;
-    } else {
-      var $nextElement = $focusableElements.eq(0);
-      if ($nextElement.length) {
-        $nextElement.focus();
-      }
-      e.preventDefault();
-    }
-  });
-  
-  jQuery('#overlay-first').on('keydown', function (e) {
-    var isTabPressed = (e.key === 'Tab' || e.keyCode === KEYCODE_TAB);
-    if (!isTabPressed) {
-      return;
-    }
-    if (e.shiftKey) {
-      var $prevElement = $focusableElements.eq($focusableElements.length - 1);
-      if ($prevElement.length) {
-        $prevElement.focus();
-      }
-      e.preventDefault();
-    } else {
-      return;
-    }
-  });
+// Escape closes the menu, but only while it is open
+document.addEventListener("keydown", function (e) {
+  var menu = document.getElementById("overlay-menu");
+  if ((e.key === "Escape" || e.key === "Esc") && menu && parseInt(menu.style.width, 10) > 0) {
+    closeSlideMenu();
+  }
 });
 
 
@@ -144,41 +161,22 @@ function RandomiseHref(){
 };
 
 
-// Increases site security
-// Adapted from https://social.technet.microsoft.com/Forums/en-US/809eaecb-fc3b-40e2-ae0b-f2d79feb58b0/need-easy-way-to-force-all-links-to-open-in-new-tab
-// Original coding improved by ChatGPT (https://chat.openai.com/chat) by implementing more security measures, such as using HTTPS, enabling Content Security Policy (CSP), and using secure cookies.
-function AddRelNoopener() {
-  var links = document.querySelectorAll("a");
-  for (var i = 0; i < links.length; i++) {
-    // Set rel="noopener" to prevent the target page from accessing the window.opener object, which can be a security risk.
-    links[i].setAttribute("rel", "noopener");
-
-    // Set href to use HTTPS if it's not already.
-    var url = new URL(links[i].href);
-    if (url.protocol !== "https:") {
-      url.protocol = "https:";
-      links[i].href = url.toString();
-    }
-  }
-
-  // Enable Content Security Policy (CSP) to restrict which resources can be loaded on the page.
-  var csp = "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self';";
-  document.head.appendChild(document.createElement('meta')).setAttribute('http-equiv', 'Content-Security-Policy');
-  document.head.querySelector('[http-equiv="Content-Security-Policy"]').setAttribute('content', csp);
-
-  // Use secure cookies to prevent session hijacking.
-  var secureCookieOptions = { secure: true, sameSite: 'strict' };
-  document.cookie = "cookieName=cookieValue; " + Object.entries(secureCookieOptions).map(([k, v]) => `${k}=${v}`).join('; ');
-}
-
-
-
 // Highlights users current section in navigation
 // Adapted from https://stackoverflow.com/a/21718316
-checkUrl();
+// The nav is loaded by AJAX and may not be in the page yet. If so, retry each time an AJAX load completes.
+if (!checkUrl()) {
+  $(document).ajaxComplete(function retryCheckUrl() {
+    if (checkUrl()) {
+      $(document).off("ajaxComplete", retryCheckUrl);
+    }
+  });
+}
 						
 function checkUrl () {
-  if(location.pathname == "/" && 
+  if (!document.getElementById("home")) {
+    return false;
+  }
+  if(location.pathname == "/" &&
     location.hash.length <= 1 && 
     location.search.length <= 1) {
       document.getElementById("home").setAttribute("class","current");
@@ -201,6 +199,7 @@ function checkUrl () {
   if (window.location.href.indexOf("html/about") > -1) {	
     document.getElementById("about").setAttribute("class","current");
   };
+  return true;
 };
 
 // Same-page anchor links: offset jumps by the height of the fixed nav

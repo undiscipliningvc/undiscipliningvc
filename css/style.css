@@ -73,7 +73,7 @@ nav#nav1, nav#fallback-nav = 20
 #regular-button, 
 nav#nav1 li button = 21
 #fallback-button, 
-nav#fallback-nav li button = 22
+nav#fallback-nav li a#fallback-button = 22
 #topButton = 99
 #nav0 = 100
 nav#nav2 #overlay-menu = 200
@@ -542,7 +542,7 @@ nav#fallback-nav li a:focus span{
 }
 /* hamburger menu container */
 nav#nav1 li button,
-nav#fallback-nav li button{
+nav#fallback-nav li a#fallback-button{
 	background: none;
 	border: none;
 	-webkit-border-radius: 5px;
@@ -560,13 +560,14 @@ nav#nav1 li button{
 	margin-right: .5rem;
 	z-index: 21;
 }
-nav#fallback-nav li button{
+nav#fallback-nav li a#fallback-button{
 	margin-right: -.5rem;
+	line-height: normal;
 	z-index: 22;
 }
 @media only screen and (min-width: 480px){
 	nav#nav1 li button,
-	nav#fallback-nav li button{
+	nav#fallback-nav li a#fallback-button{
 		padding: 6px 8px;
 	}
 }
@@ -574,38 +575,38 @@ nav#fallback-nav li button{
 	nav#nav1 li button{
 		margin-right: 2rem;
 	}
-	nav#fallback-nav li button{
+	nav#fallback-nav li a#fallback-button{
 		margin-right: 1rem;
 	}
 }
 nav#nav1 li button:hover,
 nav#nav1 li button:focus-within,
-nav#fallback-nav li button:hover,
-nav#fallback-nav li button:focus-within{
+nav#fallback-nav li a#fallback-button:hover,
+nav#fallback-nav li a#fallback-button:focus-within{
 	background-color: #143D5D;
 	transition: 0.2s;
 }
 /* hamburger menu icon; actual icon provided by FontAwesome */
 nav#nav1 li button i,
-nav#fallback-nav li button i{
+nav#fallback-nav li a#fallback-button i{
 	font-size: 1.25rem;
 	color: #212119;
 }
 @media only screen and (min-width: 480px){
 	nav#nav1 li button i,
-	nav#fallback-nav li button i{
+	nav#fallback-nav li a#fallback-button i{
 		font-size: 1.5rem;
 	}
 }
 @media only screen and (min-width: 624px) {
-  nav#nav1 li button i, nav#fallback-nav li button i {
+  nav#nav1 li button i, nav#fallback-nav li a#fallback-button i {
     font-size: 1.6rem;
   }
 }
 nav#nav1 li button:hover i,
 nav#nav1 li button:focus i,
-nav#fallback-nav li button:hover i,
-nav#fallback-nav li button:focus i{
+nav#fallback-nav li a#fallback-button:hover i,
+nav#fallback-nav li a#fallback-button:focus i{
 	color: #fff;
 }
 /* hide hamurger menu on nav (not fallback-nav, which remains onscreen) above 1200px */
@@ -812,6 +813,10 @@ a.action-button:visited{
 a.action-button:focus{
 	outline: 1px dashed #222A2A;
 }
+a.action-button svg,
+a.action-button i{
+	margin-right: .25em;
+}
 /* links in the footer */
 footer a,
 footer a:visited{
@@ -889,24 +894,24 @@ so that headings land below the sticky nav rather than underneath it */
 /* 1.4.1. External Links */
 
 /* external link and email icons; actual icons provided by ForkAwesome */
-a[aria-label="External Link"],
-a[aria-label="External Client"]{
+a[data-link="external"],
+a[data-link="email"]{
 	margin-right: .15rem;
 }
-a[aria-label="External Link"]:after{
+a[data-link="external"]:after{
 	content: "\f08e";
 }
-a[aria-label="External Client"]:after{
+a[data-link="email"]:after{
 	content: "\f003";
 }
-a[aria-label="External Link"]:after,
-a[aria-label="External Client"]:after{
+a[data-link="external"]:after,
+a[data-link="email"]:after{
 	font: normal normal normal 14px/1 ForkAwesome;
 	-moz-osx-font-smoothing: grayscale;
 	padding-left: .15rem;
 }
-footer a[aria-label="External Link"]:after,
-footer a[aria-label="External Client"]:after{
+footer a[data-link="external"]:after,
+footer a[data-link="email"]:after{
 	padding-left: .25rem;
 }
 
@@ -1168,4 +1173,24 @@ strong{
 /* used to prevent a segment of text from breaking over two or more lines */
 .word{
 	white-space: nowrap;
+}
+
+/* Respect the visitor's "reduce motion" device setting: no transitions or animations. The !important also overrides the inline transitions that scripts.js sets on the overlay menu. */
+@media (prefers-reduced-motion: reduce){
+	*, *::before, *::after{
+		transition-duration: 0.01ms !important;
+		transition-delay: 0s !important;
+		animation-duration: 0.01ms !important;
+		animation-delay: 0s !important;
+		animation-iteration-count: 1 !important;
+		scroll-behavior: auto !important;
+	}
+}
+
+/* Windows High Contrast ("forced colors") mode overrides colors, so the color-based focus styles above do not show there. Restore a visible outline in that mode only. */
+@media (forced-colors: active){
+	*:focus{
+		outline: 2px solid Highlight;
+		outline-offset: 2px;
+	}
 }
