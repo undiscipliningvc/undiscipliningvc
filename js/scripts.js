@@ -107,6 +107,9 @@ function openSlideMenu () {
       document.getElementById(element).style.transition = "visibility 0s linear 300ms, opacity 300ms";
     };
   }
+  if (document.getElementById("regular-button") !== null) {
+    document.getElementById("regular-button").setAttribute("aria-expanded", "true");
+  }
   // Move keyboard focus into the menu, because the page behind it is now hidden
   if (document.getElementById("overlay-first") !== null) {
     document.getElementById("overlay-first").focus();
@@ -126,11 +129,22 @@ function closeSlideMenu () {
       document.getElementById(element).style.transition = "visibility 0s linear 0s, opacity 1000ms";
     };
   }
+  if (document.getElementById("regular-button") !== null) {
+    document.getElementById("regular-button").setAttribute("aria-expanded", "false");
+  }
   // Return keyboard focus to the button that opened the menu
   if (document.getElementById("regular-button") !== null) {
     document.getElementById("regular-button").focus();
   }
 };
+
+// Escape closes the menu, but only while it is open
+document.addEventListener("keydown", function (e) {
+  var menu = document.getElementById("overlay-menu");
+  if ((e.key === "Escape" || e.key === "Esc") && menu && parseInt(menu.style.width, 10) > 0) {
+    closeSlideMenu();
+  }
+});
 
 
 // Link cache buster: Takes all site links, changes them from relative to absolute links (if relative in the first place; absolute links stay absolute), adds a random string to the end.
