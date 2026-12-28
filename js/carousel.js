@@ -78,8 +78,15 @@ Carousel.prototype.init = function () {
   this.domNode.addEventListener('mouseover', this.handleMouseOver.bind(this));
   this.domNode.addEventListener('mouseout', this.handleMouseOut.bind(this));
 
+  /* Start paused if the visitor has asked their device to reduce motion */
+
+  if (this.pauseButton !== null && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    this.isStopped = true;
+    this.updateRotation();
+  }
+
   /* Start rotation */
-  
+
   setTimeout(this.rotateSlides.bind(this), this.timeInterval);
 };
 

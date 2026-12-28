@@ -1,0 +1,12 @@
+$sizes = 570, 446, 390, 350, 285, 223, 195, 175
+$base  = "C:\Users\yourname\Documents\GitHub\undiscipliningvc"   # <-- paste your path here
+
+foreach ($size in $sizes) {
+    $outDir = "$base\0_dev\empty-directories\$size"
+
+    mogrify -format jpg -resize "${size}x${size}" -sampling-factor 4:2:0 -strip -quality 85 -interlace JPEG -colorspace RGB -path "$outDir" *.tif
+
+    Get-ChildItem -Path "$outDir\*.jpg" | Rename-Item -NewName { $_.Name -replace '\.jpg$', "-${size}px.jpg" }
+
+    Move-Item -Path "$outDir\*.jpg" -Destination "$base\img\about\assistant_editors\"
+}
